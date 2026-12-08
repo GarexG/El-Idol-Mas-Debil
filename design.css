@@ -5542,3 +5542,602 @@ body.controls-hidden
     flex-shrink: 0;
 
 }
+
+/* ========================================
+   ADAPTACIÓN FINAL A PANTALLA COMPLETA
+======================================== */
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+
+    margin: 0;
+
+    overflow-x: hidden;
+}
+
+
+/* Dimensiones generales */
+
+.screen {
+    width: 100%;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    box-sizing: border-box;
+}
+
+
+/* Evitar desbordamientos horizontales */
+
+.screen.active {
+    overflow-x: hidden;
+}
+
+
+/* Ajustar los contenedores */
+
+.screen.active > .start-container,
+.screen.active > .setup-container,
+.screen.active > .game-container,
+.screen.active > .voting-container,
+.screen.active > .elimination-container,
+.screen.active > .stats-container,
+.screen.active > .final-container,
+.screen.active > .winner-container {
+
+    max-width: 100%;
+
+    box-sizing: border-box;
+
+    flex-shrink: 0;
+
+}
+
+
+/* Evitar desbordamientos de nombres */
+
+#current-player-name,
+#final-current-player,
+#eliminated-player-name,
+#winner-name,
+#strongest-name,
+#weakest-name,
+.player-name {
+
+    overflow-wrap: anywhere;
+
+}
+
+/* ========================================
+   MODO COMPACTO - HASTA 900 PX
+======================================== */
+
+@media (max-height: 900px)
+and (min-width: 701px) {
+
+    /* =====================
+       TABLERO PRINCIPAL
+    ===================== */
+
+    #game-screen .game-container {
+        padding: 12px 20px;
+    }
+
+    #game-screen .game-header {
+        margin-bottom: 8px;
+    }
+
+    #game-screen .game-header h1 {
+        font-size: clamp(24px, 3vw, 38px);
+
+        margin: 5px 0;
+    }
+
+    #game-screen .game-scoreboard {
+        gap: 10px;
+
+        margin-bottom: 12px;
+    }
+
+    #game-screen .game-stat {
+        padding: 10px;
+    }
+
+    #game-screen .game-stat strong {
+        font-size: clamp(26px, 3vw, 42px);
+    }
+
+    #game-screen .game-board {
+        gap: 12px;
+    }
+
+    #game-screen .chain-panel,
+    #game-screen .participants-panel {
+        padding: 12px;
+    }
+
+    #game-screen .chain-panel h2 {
+        margin: 5px 0 10px;
+    }
+
+    #game-screen #point-chain {
+        gap: 5px;
+    }
+
+    #game-screen .chain-step {
+        padding: 7px 10px;
+
+        min-height: 0;
+    }
+
+    #game-screen #players-board {
+        gap: 6px;
+    }
+
+    #game-screen .player-card {
+        min-height: 45px;
+
+        padding: 6px 10px;
+    }
+
+    #game-screen .player-name {
+        font-size: clamp(14px, 1.5vw, 20px);
+    }
+
+    #game-screen .player-status {
+        font-size: 10px;
+    }
+
+    #game-screen .current-player-card {
+        padding: 10px;
+
+        margin-bottom: 10px;
+    }
+
+    #game-screen #current-player-name {
+        font-size: clamp(22px, 3vw, 35px);
+    }
+
+    #game-screen .risk-card {
+        padding: 8px;
+
+        margin-top: 10px;
+    }
+
+    #game-screen .game-controls {
+        gap: 8px;
+
+        margin-top: 12px;
+
+        padding: 8px;
+    }
+
+    #game-screen .game-controls button {
+        padding: 10px 14px;
+
+        font-size: 13px;
+    }
+
+
+    /* =====================
+       VOTACIÓN
+    ===================== */
+
+    #voting-screen .voting-container {
+        padding: 15px;
+    }
+
+    #voting-screen .voting-container h1 {
+        font-size: clamp(28px, 4vw, 48px);
+
+        margin: 10px 0;
+    }
+
+    #voting-screen .voting-bank {
+        padding: 10px;
+
+        margin: 12px auto;
+    }
+
+    #voting-screen #voting-round-bank {
+        font-size: 42px;
+    }
+
+    #voting-screen #voting-players {
+        gap: 10px;
+    }
+
+    #voting-screen .voting-player-card {
+        min-height: 90px;
+
+        padding: 10px;
+    }
+
+
+    /* =====================
+       ELIMINACIÓN
+    ===================== */
+
+    #elimination-screen .elimination-container {
+        padding: 15px;
+    }
+
+    #elimination-screen .elimination-symbol {
+        width: 95px;
+        height: 95px;
+    }
+
+    #elimination-screen #eliminated-player-name {
+        font-size: clamp(35px, 6vw, 75px);
+
+        margin: 12px 0;
+    }
+
+    #elimination-screen .elimination-message {
+        font-size: clamp(25px, 4vw, 45px);
+    }
+
+
+    /* =====================
+       ESTADÍSTICAS
+    ===================== */
+
+    #stats-screen .stats-container {
+        padding: 12px 20px;
+    }
+
+    #stats-round-title {
+        font-size: clamp(25px, 3vw, 40px);
+
+        margin: 8px 0 15px;
+    }
+
+    #stats-screen .stats-summary {
+        gap: 10px;
+
+        margin-bottom: 12px;
+    }
+
+    #stats-screen .stats-summary-card {
+        padding: 10px;
+    }
+
+    #stats-screen .stats-summary-card strong {
+        font-size: 36px;
+    }
+
+    #stats-screen .ranking-highlights {
+        gap: 12px;
+
+        margin-bottom: 15px;
+    }
+
+    #stats-screen .ranking-card {
+        padding: 10px;
+    }
+
+    #stats-screen .ranking-card::before {
+        font-size: 22px;
+
+        margin-bottom: 3px;
+    }
+
+    #stats-screen .ranking-card strong {
+        font-size: clamp(20px, 2.5vw, 32px);
+
+        margin: 5px 0;
+    }
+
+    #strongest-percentage,
+    #weakest-percentage {
+        font-size: 35px;
+    }
+
+    #stats-screen .stats-table th {
+        padding: 9px 8px;
+
+        font-size: 11px;
+    }
+
+    #stats-screen .stats-table td {
+        padding: 7px 8px;
+
+        font-size: 13px;
+    }
+
+    #stats-screen .stats-actions {
+        margin-top: 15px;
+    }
+
+    #next-round-btn {
+        padding: 10px 25px;
+    }
+
+}
+
+/* ========================================
+   MODO COMPACTO - HASTA 800 PX
+======================================== */
+
+@media (max-height: 800px)
+and (min-width: 701px) {
+
+    /* =====================
+       INICIO
+    ===================== */
+
+    #start-screen .start-container {
+        padding: 15px;
+    }
+
+    #start-screen .show-logo {
+        margin-top: 10px;
+        margin-bottom: 15px;
+    }
+
+    #start-screen .show-tagline {
+        margin: 10px 0;
+    }
+
+    #start-screen .start-actions {
+        gap: 10px;
+    }
+
+
+    /* =====================
+       TABLERO PRINCIPAL
+    ===================== */
+
+    #game-screen .game-container {
+        padding: 8px 15px;
+    }
+
+    #game-screen .game-stat {
+        padding: 7px;
+    }
+
+    #game-screen .game-stat strong {
+        font-size: 32px;
+    }
+
+    #game-screen .chain-panel,
+    #game-screen .participants-panel {
+        padding: 8px;
+    }
+
+    #game-screen .chain-step {
+        padding: 5px 8px;
+
+        font-size: 15px;
+    }
+
+    #game-screen .player-card {
+        min-height: 38px;
+
+        padding: 5px 8px;
+    }
+
+    #game-screen .current-player-card {
+        padding: 8px;
+    }
+
+    #game-screen #current-player-name {
+        font-size: 28px;
+    }
+
+    #game-screen .game-controls {
+        margin-top: 8px;
+    }
+
+
+    /* =====================
+       ESTADÍSTICAS
+    ===================== */
+
+    #stats-screen .stats-container {
+        padding: 8px 15px;
+    }
+
+    #stats-screen .ranking-card {
+        padding: 8px;
+    }
+
+    #stats-screen .ranking-card::before {
+        font-size: 18px;
+    }
+
+    #stats-screen .ranking-card small {
+        margin-top: 3px;
+    }
+
+    #stats-screen .stats-table td {
+        padding: 5px 7px;
+
+        font-size: 12px;
+    }
+
+    #stats-screen .stats-table th {
+        padding: 7px;
+    }
+
+    #stats-screen .stats-accuracy {
+        gap: 3px;
+    }
+
+    #stats-screen .stats-accuracy-track {
+        height: 4px;
+    }
+
+
+    /* =====================
+       DUELO FINAL
+    ===================== */
+
+    #final-screen .final-container {
+        padding: 10px 15px;
+    }
+
+    #final-title {
+        font-size: clamp(30px, 4vw, 48px);
+
+        margin: 5px 0;
+    }
+
+    #final-status {
+        font-size: 14px;
+
+        margin: 5px 0 10px;
+    }
+
+    #final-screen .finalists-preview {
+        margin: 10px 0;
+
+        gap: 15px;
+    }
+
+    #final-screen .finalist-card {
+        min-height: 180px;
+
+        padding: 12px;
+
+        gap: 5px;
+    }
+
+    #final-screen .finalist-card > strong {
+        font-size: clamp(22px, 3vw, 35px);
+    }
+
+    #final-screen .final-score {
+        font-size: 65px;
+    }
+
+    #final-screen .final-score::after {
+        margin-top: 5px;
+
+        font-size: 10px;
+    }
+
+    #final-screen .final-answer-indicators {
+        margin: 5px 0;
+
+        gap: 5px;
+    }
+
+    #final-screen .final-answer-dot {
+        width: 30px;
+        height: 30px;
+
+        font-size: 16px;
+    }
+
+    #final-screen .final-turn-card {
+        margin: 10px auto;
+
+        padding: 8px;
+    }
+
+    #final-current-player {
+        font-size: 26px;
+    }
+
+    #final-screen .final-bank-card {
+        margin: 10px auto;
+
+        padding: 8px;
+    }
+
+    #final-total-bank {
+        font-size: 35px;
+    }
+
+    #final-screen .final-controls {
+        margin: 10px 0;
+
+        gap: 8px;
+    }
+
+    #final-screen .final-controls button {
+        padding: 10px 18px;
+
+        font-size: 13px;
+    }
+
+
+    /* =====================
+       MUERTE SÚBITA
+    ===================== */
+
+    #final-screen #sudden-death-panel {
+        margin: 10px auto;
+
+        padding: 8px;
+    }
+
+    #sudden-death-panel h2 {
+        font-size: 20px;
+
+        margin: 5px 0;
+    }
+
+    #sudden-death-number {
+        font-size: 12px;
+
+        margin: 5px 0;
+    }
+
+    #final-screen .sudden-death-results span {
+        padding: 8px;
+
+        font-size: 13px;
+    }
+
+    #final-screen.sudden-death-mode .finalist-card {
+        min-height: 150px;
+    }
+
+    #final-screen.sudden-death-mode .final-score {
+        font-size: 50px;
+    }
+
+
+    /* =====================
+       CELEBRACIÓN
+    ===================== */
+
+    #winner-screen .winner-container {
+        padding: 8px 15px;
+    }
+
+    #winner-screen .winner-trophy {
+        zoom: 0.6;
+
+        margin: 5px auto;
+    }
+
+    #winner-screen #winner-name {
+        font-size: clamp(35px, 5vw, 65px);
+    }
+
+    #winner-screen .winner-title {
+        font-size: 24px;
+    }
+
+    #winner-screen .winner-result-card,
+    #winner-screen .winner-bank-card {
+        margin: 8px auto;
+
+        padding: 8px;
+    }
+
+    #winner-screen #winner-total-bank {
+        font-size: 35px;
+    }
+
+    #winner-screen .winner-actions {
+        margin: 10px 0;
+    }
+
+}
