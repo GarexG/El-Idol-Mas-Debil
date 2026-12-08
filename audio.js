@@ -35,16 +35,132 @@ const AudioManager = (() => {
     let unlocked = false;
     let playbackRequested = false;
 
+    // Estado de las transiciones musicales
+
+    let fadeFactor = 1;
+    let fadeFrame = null;
+    let transitionId = 0;
+    let pendingTrack = null;
+    let fadeResolve = null;
+
     // =====================================
     // APLICAR VOLUMEN
     // =====================================
 
     function applyVolume() {
 
-        music.volume = volume;
-        music.muted = muted;
+    music.volume = Math.max(
+        0,
+        Math.min(1, volume * fadeFactor)
+    );
+
+    music.muted = muted;
 
     }
+
+
+/* =========================================
+   TRANSICIONES MUSICALES
+========================================= */
+
+function cancelFade() {
+
+    if (fadeFrame !== null) {
+
+        cancelAnimationFrame(fadeFrame);
+
+        fadeFrame = null;
+
+    }
+
+    if (fadeResolve !== null) {
+
+        const resolve = fadeResolve;
+
+        fadeResolve = null;
+
+        resolve(false);
+
+    }
+
+}
+
+function cancelTransition() {
+
+    transitionId++;
+
+    pendingTrack = null;
+
+    cancelFade();
+
+    fadeFactor = 1;
+
+    applyVolume();
+
+}
+
+function fadeTo(target, duration) {
+
+    cancelFade();
+
+    return new Promise(resolve => {
+
+        const initial = fadeFactor;
+        const startTime = performance.now();
+
+        fadeResolve = resolve;
+
+        if (duration <= 0) {
+
+            fadeFactor = target;
+
+            applyVolume();
+
+            fadeResolve = null;
+
+            resolve(true);
+
+            return;
+
+        }
+
+        function animate(now) {
+
+            const elapsed = now - startTime;
+
+            const progress = Math.min(
+                elapsed / duration,
+                1
+            );
+
+            fadeFactor = initial +
+                (target - initial) * progress;
+
+            applyVolume();
+
+            if (progress < 1) {
+
+                fadeFrame =
+                    requestAnimationFrame(animate);
+
+            } else {
+
+                fadeFrame = null;
+
+                fadeResolve = null;
+
+                resolve(true);
+
+            }
+
+        }
+
+        fadeFrame = requestAnimationFrame(animate);
+
+    });
+
+}
+
 
     // =====================================
     // REPRODUCCIÓN SEGURA
@@ -95,84 +211,196 @@ const AudioManager = (() => {
     // REPRODUCIR PISTA
     // =====================================
 
-    function play(trackName, restart = false) {
+   
+async function play(trackName, restart = false) {
 
-        if (!Object.hasOwn(tracks, trackName)) {
+    if (!Object.hasOwn(tracks, trackName)) {
 
-            console.warn(
-                "Pista musical desconocida:",
-                trackName
-            );
+        console.warn(
+            "Pista musical desconocida:",
+            trackName
+        );
+
+        return false;
+
+    }
+
+    // Evitar repetir una transición en curso
+
+    if (pendingTrack === trackName && !restart) {
+
+        return true;
+
+    }
+
+    // Mantener la canción actual
+
+    if (
+        pendingTrack === null &&
+        currentTrack === trackName &&
+        !restart
+    ) {
+
+        playbackRequested = true;
+
+        if (music.paused) {
+
+            return safePlay();
+
+        }
+
+        return true;
+
+    }
+
+    // Cancelar cualquier transición anterior
+
+    cancelTransition();
+
+    const id = transitionId;
+
+    pendingTrack = trackName;
+
+    playbackRequested = true;
+
+    // Duraciones de transición
+
+    const fastTransition = trackName === "tension";
+
+    const fadeOutDuration = fastTransition ? 100 : 400;
+
+    const fadeInDuration = fastTransition ? 100 : 600;
+
+    // Desvanecer la canción anterior
+
+    if (
+        currentTrack &&
+        !music.paused &&
+        unlocked
+    ) {
+
+        await fadeTo(0, fadeOutDuration);
+
+        if (id !== transitionId) {
 
             return false;
 
         }
 
-        if (currentTrack !== trackName) {
-
-            music.pause();
-
-            currentTrack = trackName;
-
-            music.src = tracks[trackName];
-
-        } else if (restart) {
-
-            music.currentTime = 0;
-
-        }
-
-        playbackRequested = true;
-
-        applyVolume();
-
-        return safePlay();
-
     }
 
-    // =====================================
-    // PAUSAR MÚSICA
-    // =====================================
+    // Cambiar la pista
 
-    function pause() {
+    music.pause();
 
-        playbackRequested = false;
+    if (currentTrack !== trackName) {
 
-        music.pause();
+        currentTrack = trackName;
 
-    }
+        music.src = tracks[trackName];
 
-    // =====================================
-    // REANUDAR MÚSICA
-    // =====================================
-
-    function resume() {
-
-        if (!currentTrack) {
-            return;
-        }
-
-        playbackRequested = true;
-
-        return safePlay();
-
-    }
-
-    // =====================================
-    // DETENER MÚSICA
-    // =====================================
-
-    function stop() {
-
-        playbackRequested = false;
-
-        music.pause();
+    } else if (restart) {
 
         music.currentTime = 0;
 
-        currentTrack = null;
+    }
+
+    // Si el navegador todavía no permite audio,
+    // dejamos la pista preparada.
+
+    if (!unlocked) {
+
+        fadeFactor = 1;
+
+        pendingTrack = null;
+
+        applyVolume();
+
+        return false;
 
     }
+
+    // Iniciar la nueva pista sin volumen
+
+    fadeFactor = 0;
+
+    applyVolume();
+
+    const played = await safePlay();
+
+    if (id !== transitionId) {
+
+        return false;
+
+    }
+
+    if (!played) {
+
+        fadeFactor = 1;
+
+        pendingTrack = null;
+
+        applyVolume();
+
+        return false;
+
+    }
+
+    // Aumentar progresivamente el volumen
+
+    await fadeTo(1, fadeInDuration);
+
+    if (id !== transitionId) {
+
+        return false;
+
+    }
+
+    pendingTrack = null;
+
+    return true;
+
+}
+
+
+
+function pause() {
+
+    playbackRequested = false;
+
+    music.pause();
+
+    cancelTransition();
+
+}
+
+function resume() {
+
+    if (!currentTrack) {
+
+        return;
+
+    }
+
+    playbackRequested = true;
+
+    return safePlay();
+
+}
+
+function stop() {
+
+    playbackRequested = false;
+
+    music.pause();
+
+    cancelTransition();
+
+    music.currentTime = 0;
+
+    currentTrack = null;
+
+}
 
     // =====================================
     // CONTROL DE VOLUMEN
@@ -235,7 +463,7 @@ const AudioManager = (() => {
 
     function getCurrentTrack() {
 
-        return currentTrack;
+    return pendingTrack ?? currentTrack;
 
     }
 
@@ -247,16 +475,20 @@ const AudioManager = (() => {
 
     function getState() {
 
-        return {
-            currentTrack,
-            volume,
-            muted,
-            unlocked,
-            playbackRequested,
-            playing: isPlaying(),
-            currentTime: music.currentTime,
-            duration: music.duration
-        };
+    return {
+        currentTrack,
+        pendingTrack,
+        volume,
+        effectiveVolume: music.volume,
+        fadeFactor,
+        transitioning: pendingTrack !== null,
+        muted,
+        unlocked,
+        playbackRequested,
+        playing: isPlaying(),
+        currentTime: music.currentTime,
+        duration: music.duration
+    };
 
     }
 

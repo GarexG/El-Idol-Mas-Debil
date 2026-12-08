@@ -483,17 +483,19 @@ function syncGameMusic() {
 
     if (shouldPause) {
 
-        if (AudioManager.getCurrentTrack() !== targetTrack) {
+    const audioState = AudioManager.getState();
 
-            AudioManager.stop();
+    if (audioState.currentTrack !== targetTrack) {
 
-        } else if (AudioManager.getState().playbackRequested) {
+        AudioManager.stop();
 
-            AudioManager.pause();
+    } else if (audioState.playbackRequested) {
 
-        }
+        AudioManager.pause();
 
-        return;
+    }
+
+    return;
 
     }
 
