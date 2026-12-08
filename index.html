@@ -1,0 +1,1088 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>El Idol Más Débil | Idolly Project</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="design.css">
+</head>
+<body>
+
+    
+<!-- PANTALLA DE INICIO -->
+
+<section id="start-screen" class="screen active">
+
+    <div class="stage-rings" aria-hidden="true"></div>
+
+    <div class="start-container">
+
+        <div class="show-logo">
+
+            <div class="logo-star">✦</div>
+
+            <span class="logo-brand">
+                IDOLLY PROJECT
+            </span>
+
+            <h1 class="logo-title">
+
+                <span class="logo-top">
+                    EL IDOL
+                </span>
+
+                <span class="logo-bottom">
+                    MÁS DÉBIL
+                </span>
+
+            </h1>
+
+            <div class="logo-divider">
+                <span></span>
+                ✦
+                <span></span>
+            </div>
+
+        </div>
+
+        <p class="show-tagline">
+            SOLO UN IDOL SERÁ EL MÁS FUERTE
+        </p>
+
+        <div class="start-actions">
+
+            <button id="start-btn"
+                    class="primary-btn">
+
+                Iniciar concurso
+
+            </button>
+
+            <button id="resume-game-btn"
+                    class="primary-btn"
+                    hidden>
+
+                Continuar partida
+
+            </button>
+
+            <p id="saved-game-info" hidden></p>
+
+        </div>
+
+        <footer class="show-footer">
+            IDOLLY PROJECT
+        </footer>
+
+    </div>
+
+</section>
+
+
+
+    <!-- CONFIGURACIÓN DE PARTIDA -->
+
+    <section id="setup-screen" class="screen">
+
+        <div class="setup-container">
+
+            <span class="brand">✦ IDOLLY PROJECT ✦</span>
+
+            <h1>Configuración de partida</h1>
+
+
+<div class="player-count-selector">
+
+    <label for="player-count">
+        CANTIDAD DE PARTICIPANTES
+    </label>
+
+    <div class="player-count-controls">
+
+        <button id="decrease-players-btn"
+                type="button">
+            −
+        </button>
+
+        <output id="player-count-display">
+            9
+        </output>
+
+        <button id="increase-players-btn"
+                type="button">
+            +
+        </button>
+
+    </div>
+
+    <input type="range"
+           id="player-count"
+           min="2"
+           max="10"
+           step="1"
+           value="9">
+
+    <div class="player-count-limits">
+        <span>2</span>
+        <span>10</span>
+    </div>
+
+    <div class="setup-summary">
+
+        <div>
+            <strong id="setup-player-total">9</strong>
+            <span>Participantes</span>
+        </div>
+
+        <div>
+            <strong id="setup-round-total">7</strong>
+            <span>Rondas</span>
+        </div>
+
+        <div>
+            <strong>2</strong>
+            <span>Finalistas</span>
+        </div>
+
+    </div>
+
+</div>
+
+
+            <h2>Participantes</h2>
+
+            <div id="players-setup" class="players-setup">
+                <!-- Participantes generados con JavaScript -->
+            </div>
+
+            <h2>Duración de las rondas</h2>
+
+            <div id="rounds-setup" class="rounds-setup">
+                <!-- Tiempos generados con JavaScript -->
+            </div>
+
+            <p id="setup-error" class="error-message"></p>
+
+            <div class="setup-actions">
+
+                <button id="back-btn" class="secondary-btn">
+                    Volver
+                </button>
+
+                <button id="play-btn" class="primary-btn">
+                    Iniciar concurso
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    
+<!-- TABLERO PRINCIPAL -->
+
+<section id="game-screen" class="screen">
+
+
+
+<!-- EFECTOS VISUALES DEL CONCURSO -->
+
+<div id="game-feedback"
+     class="game-feedback"
+     aria-hidden="true"
+     hidden>
+
+    <div class="feedback-flash"></div>
+
+    <div class="feedback-content">
+
+        <span id="feedback-icon"></span>
+
+        <strong id="feedback-title"></strong>
+
+        <span id="feedback-points"></span>
+
+        <span id="feedback-player"></span>
+
+    </div>
+
+</div>
+
+
+<!-- CUENTA REGRESIVA -->
+
+<div id="countdown-overlay"
+     class="countdown-overlay"
+     hidden>
+
+    <div class="countdown-content">
+
+        <span class="countdown-brand">
+            ✦ IDOLLY PROJECT ✦
+        </span>
+
+        <div class="countdown-ring">
+
+            <strong id="countdown-number">
+                3
+            </strong>
+
+        </div>
+
+        <p class="countdown-message">
+            PREPÁRENSE
+        </p>
+
+    </div>
+
+</div>
+
+
+    <div class="game-container">
+
+        <!-- ENCABEZADO -->
+
+        <header class="game-header">
+
+            <span class="brand">
+                ✦ IDOLLY PROJECT ✦
+            </span>
+
+            <h1>EL IDOL MÁS DÉBIL</h1>
+
+            <div class="round-info">
+
+                <span id="round-number">
+                    Ronda 1
+                </span>
+
+                <span class="info-separator">·</span>
+
+                <span id="remaining-players">
+                    8 participantes
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- MARCADORES SUPERIORES -->
+
+        <div class="game-scoreboard">
+
+            <div class="game-stat timer-card">
+
+                <span>TIEMPO RESTANTE</span>
+
+                <strong id="timer-display">
+                    02:00
+                </strong>
+
+            </div>
+
+            <div class="game-stat">
+
+                <span>BANCO DE RONDA</span>
+
+                <strong id="round-bank">
+                    0
+                </strong>
+
+            </div>
+
+            <div class="game-stat">
+
+                <span>BANCO TOTAL</span>
+
+                <strong id="total-bank">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- ÁREA PRINCIPAL -->
+
+        <div class="game-board">
+
+            <!-- CADENA DE PUNTOS -->
+
+            <aside class="chain-panel">
+
+                <h2>CADENA DE PUNTOS</h2>
+
+                <div id="point-chain">
+
+                    <!-- Generado con JavaScript -->
+
+                </div>
+
+            </aside>
+
+
+            <!-- PARTICIPANTES -->
+
+            <div class="participants-panel">
+
+                <div class="current-player-card">
+
+                    <span>PARTICIPANTE EN TURNO</span>
+
+                    <strong id="current-player-name">
+                        Idol 1
+                    </strong>
+
+                </div>
+
+                <div id="players-board">
+
+                    <!-- Generado con JavaScript -->
+
+                </div>
+
+                <div class="risk-card">
+
+                    <span>PUNTOS EN RIESGO</span>
+
+                    <strong id="risk-points">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONTROLES DEL CONDUCTOR -->
+
+        <div id="game-controls" class="game-controls">
+
+            <div class="answer-controls">
+
+                <button id="correct-btn"
+                        class="control-btn correct-btn">
+
+                    ✓ Correcta
+
+                </button>
+
+                <button id="incorrect-btn"
+                        class="control-btn incorrect-btn">
+
+                    ✕ Incorrecta
+
+                </button>
+
+                <button id="bank-btn"
+                        class="control-btn bank-btn">
+
+                    BANCO
+
+                </button>
+
+            </div>
+
+            <div class="round-controls">
+
+                <button id="start-round-btn"
+                        class="primary-btn">
+
+                    ▶ Iniciar ronda
+
+                </button>
+
+                <button id="pause-round-btn"
+                        class="secondary-btn">
+
+                    Pausar
+
+                </button>
+
+                <button id="end-round-btn"
+                        class="secondary-btn">
+
+                    Terminar ronda
+
+                </button>
+
+                <button id="voting-btn"
+                        class="primary-btn"
+                        hidden>
+
+                    Ir a votación
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ESTADÍSTICAS DE LA RONDA -->
+
+<section id="stats-screen" class="screen">
+
+    <div class="stats-container">
+
+        <span class="brand">
+            ✦ IDOLLY PROJECT ✦
+        </span>
+
+        <h1 id="stats-round-title">
+            Resultados de la ronda
+        </h1>
+
+
+        <!-- RESUMEN DE LA RONDA -->
+
+        <div class="stats-summary">
+
+            <div class="stats-summary-card">
+
+                <span>PUNTOS ASEGURADOS</span>
+
+                <strong id="stats-round-bank">0</strong>
+
+            </div>
+
+            <div class="stats-summary-card">
+
+                <span>PREGUNTAS RESPONDIDAS</span>
+
+                <strong id="stats-total-questions">0</strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- IDOL MÁS FUERTE Y MÁS DÉBIL -->
+
+        <div class="ranking-highlights">
+
+            <div class="ranking-card strongest-card">
+
+                <span>IDOL MÁS FUERTE</span>
+
+                <strong id="strongest-name">—</strong>
+
+                <div id="strongest-percentage">0%</div>
+
+                <small id="strongest-banked">
+                    0 puntos asegurados
+                </small>
+
+            </div>
+
+            <div class="ranking-card weakest-card">
+
+                <span>IDOL MÁS DÉBIL</span>
+
+                <strong id="weakest-name">—</strong>
+
+                <div id="weakest-percentage">0%</div>
+
+                <small id="weakest-banked">
+                    0 puntos asegurados
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- TABLA DE ESTADÍSTICAS -->
+
+        <div class="stats-table-container">
+
+            <table class="stats-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Posición</th>
+
+                        <th>Participante</th>
+
+                        <th>Aciertos</th>
+
+                        <th>Errores</th>
+
+                        <th>Preguntas</th>
+
+                        <th>Precisión</th>
+
+                        <th>Bancos</th>
+
+                        <th>Puntos asegurados</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="stats-table-body">
+
+                    <!-- Generado con JavaScript -->
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- CONTROLES -->
+
+        <div class="stats-actions">
+
+            <button id="next-round-btn"
+                    class="primary-btn">
+
+                 Siguiente ronda
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PANTALLA DE VOTACIÓN -->
+
+<section id="voting-screen" class="screen">
+
+    <div class="voting-container">
+
+        <span class="brand">
+            ✦ IDOLLY PROJECT ✦
+        </span>
+
+        <h1>ES HORA DE VOTAR</h1>
+
+        <h2 id="voting-round-title">
+            Ronda 1
+        </h2>
+
+        <div class="voting-bank">
+
+            <span>PUNTOS ASEGURADOS EN LA RONDA</span>
+
+            <strong id="voting-round-bank">
+                0
+            </strong>
+
+        </div>
+
+        <p class="voting-instructions">
+
+            Selecciona al Idol que deberá
+            abandonar el concurso.
+
+        </p>
+
+        <div id="voting-players">
+
+            <!-- Participantes activos -->
+
+        </div>
+
+        <p id="voting-selection">
+            Ningún participante seleccionado
+        </p>
+
+        <div class="voting-actions">
+
+            <button id="voting-back-btn"
+                    class="secondary-btn">
+
+                Volver al tablero
+
+            </button>
+
+            <button id="confirm-elimination-btn"
+                    class="elimination-btn"
+                    disabled>
+
+                Confirmar eliminación
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PANTALLA DE ELIMINACIÓN -->
+
+<section id="elimination-screen" class="screen">
+
+    <div class="elimination-stage-rings"
+         aria-hidden="true">
+    </div>
+
+    <div class="elimination-container">
+
+        <span class="brand">
+            ✦ IDOLLY PROJECT ✦
+        </span>
+
+        <p class="elimination-intro">
+            Los votos han decidido...
+        </p>
+
+        <div class="elimination-symbol"
+             aria-hidden="true">
+
+            <span>✕</span>
+
+        </div>
+
+        <h1 id="eliminated-player-name">
+
+            Nombre del Idol
+
+        </h1>
+
+        <div class="elimination-divider">
+
+            <span></span>
+
+            ✦
+
+            <span></span>
+
+        </div>
+
+        <h2 class="elimination-message">
+
+            ERES EL IDOL MÁS DÉBIL
+
+        </h2>
+
+        <p class="goodbye-message">
+
+            ¡Adiós!
+
+        </p>
+
+        <button id="reveal-stats-btn"
+                class="primary-btn">
+
+            Ver estadísticas
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- PANTALLA PROVISIONAL DE LA FINAL -->
+
+
+<!-- PANTALLA DEL DUELO FINAL -->
+
+<section id="final-screen" class="screen">
+
+    <div class="final-container">
+
+        <span class="brand">
+            ✦ IDOLLY PROJECT ✦
+        </span>
+
+        <h1 id="final-title">
+            EL DUELO FINAL
+        </h1>
+
+        <p id="final-status">
+            Cinco preguntas por finalista
+        </p>
+
+
+        <!-- FINALISTAS -->
+
+        <div class="finalists-preview">
+
+            <div id="finalist-one-card"
+                 class="finalist-card">
+
+                <span id="finalist-one-status">
+                    FINALISTA 1
+                </span>
+
+                <strong id="finalist-one-name">
+                    —
+                </strong>
+
+                <div id="finalist-one-score"
+                     class="final-score">
+                    0
+                </div>
+
+                <div id="finalist-one-answers"
+                     class="final-answer-indicators">
+                </div>
+
+                <small id="finalist-one-progress">
+                    0 de 5 preguntas
+                </small>
+
+            </div>
+
+
+            <div class="versus">
+                VS
+            </div>
+
+
+            <div id="finalist-two-card"
+                 class="finalist-card">
+
+                <span id="finalist-two-status">
+                    FINALISTA 2
+                </span>
+
+                <strong id="finalist-two-name">
+                    —
+                </strong>
+
+                <div id="finalist-two-score"
+                     class="final-score">
+                    0
+                </div>
+
+                <div id="finalist-two-answers"
+                     class="final-answer-indicators">
+                </div>
+
+                <small id="finalist-two-progress">
+                    0 de 5 preguntas
+                </small>
+
+            </div>
+
+        </div>
+
+
+<!-- EFECTOS DE RESPUESTAS DE LA FINAL -->
+
+<div id="final-feedback"
+     class="final-feedback"
+     role="status"
+     hidden>
+
+    <span id="final-feedback-icon"></span>
+
+    <strong id="final-feedback-title"></strong>
+
+    <span id="final-feedback-player"></span>
+
+</div>
+
+
+        <!-- TURNO ACTUAL -->
+
+        <div class="final-turn-card">
+
+            <span id="final-question-number">
+                Pregunta 1 de 5
+            </span>
+
+            <strong id="final-current-player">
+                —
+            </strong>
+
+        </div>
+
+
+        <!-- MUERTE SÚBITA -->
+
+        <div id="sudden-death-panel" hidden>
+
+            <h2>MUERTE SÚBITA</h2>
+
+            <p id="sudden-death-number">
+                Desempate 1
+            </p>
+
+            <div class="sudden-death-results">
+
+                <span id="sudden-one-result">
+                    —
+                </span>
+
+                <span id="sudden-two-result">
+                    —
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONTROLES -->
+
+        <div class="final-controls">
+
+            <button id="final-start-btn"
+                    class="primary-btn">
+
+                Iniciar duelo final
+
+            </button>
+
+            <button id="final-correct-btn"
+                    class="correct-btn"
+                    disabled>
+
+                ✓ Correcta
+
+            </button>
+
+            <button id="final-incorrect-btn"
+                    class="incorrect-btn"
+                    disabled>
+
+                ✕ Incorrecta
+
+            </button>
+
+            <button id="show-winner-btn"
+                    class="primary-btn"
+                    hidden>
+
+                Revelar ganador
+
+            </button>
+
+        </div>
+
+
+        <!-- BANCO TOTAL -->
+
+        <div class="final-bank-card">
+
+            <span>BANCO TOTAL DEL CONCURSO</span>
+
+            <strong id="final-total-bank">
+                0
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     PANTALLA DEL GANADOR
+========================= -->
+
+<section id="winner-screen" class="screen">
+
+    <!-- Iluminación del escenario -->
+
+<div class="winner-background-effects"
+     aria-hidden="true">
+
+    <div class="winner-stage-glow"></div>
+
+    <div class="winner-light-rays"></div>
+
+</div>
+
+
+    <!-- Estrellas decorativas -->
+
+    <div class="winner-stars"
+         aria-hidden="true">
+
+        <span>✦</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>✧</span>
+
+    </div>
+
+
+    <!-- Confeti -->
+
+    <div id="confetti-container"
+         aria-hidden="true">
+    </div>
+
+
+    <!-- Contenido principal -->
+
+    <div class="winner-container">
+
+        <span class="brand">
+
+            ✦ IDOLLY PROJECT ✦
+
+        </span>
+
+
+        <!-- Trofeo personalizado -->
+
+        <div class="winner-trophy"
+             aria-hidden="true">
+
+            <div class="trophy-handle trophy-handle-left">
+            </div>
+
+            <div class="trophy-handle trophy-handle-right">
+            </div>
+
+            <div class="trophy-cup">
+
+                <span class="trophy-star">★</span>
+
+            </div>
+
+            <div class="trophy-stem"></div>
+
+            <div class="trophy-base-top"></div>
+
+            <div class="trophy-base"></div>
+
+        </div>
+
+
+        <!-- Revelación del ganador -->
+
+        <p class="winner-intro">
+
+            Y EL GANADOR ES...
+
+        </p>
+
+        <h1 id="winner-name">
+
+            —
+
+        </h1>
+
+        <div class="winner-divider"
+             aria-hidden="true">
+
+            <span></span>
+
+            ✦
+
+            <span></span>
+
+        </div>
+
+        <h2 class="winner-title">
+
+            ¡ERES EL IDOL MÁS FUERTE!
+
+        </h2>
+
+
+        <!-- Resultado del duelo -->
+
+        <div class="winner-result-card">
+
+            <span class="winner-result-label">
+
+                RESULTADO FINAL
+
+            </span>
+
+            <p id="winner-final-result">
+
+                —
+
+            </p>
+
+            <p id="winner-victory-method">
+
+                —
+
+            </p>
+
+        </div>
+
+
+        <!-- Banco total -->
+
+        <div class="winner-bank-card">
+
+            <span>
+
+                BANCO TOTAL ACUMULADO
+
+            </span>
+
+            <strong id="winner-total-bank">
+
+                0
+
+            </strong>
+
+            <small>PUNTOS</small>
+
+        </div>
+
+
+        <!-- Controles -->
+
+        <div class="winner-actions">
+
+            <button id="new-game-btn"
+                    class="primary-btn">
+
+                Nuevo concurso
+
+            </button>
+
+        </div>
+
+
+        <!-- Pie de pantalla -->
+
+        <footer class="winner-footer">
+
+            EL IDOL MÁS DÉBIL · IDOLLY PROJECT
+
+        </footer>
+
+    </div>
+
+</section>
+
+
+
+    <script src="config.js"></script>
+    <script src="audio.js"></script>
+    <script src="game.js"></script>
+
+</body>
+</html>
