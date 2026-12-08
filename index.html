@@ -1078,6 +1078,59 @@
 </section>
 
 
+<!-- =====================================
+     CONTROL DE MÚSICA AMBIENTAL
+====================================== -->
+
+<div id="audio-controls" class="audio-controls">
+
+    <div class="audio-controls-header">
+
+        <span class="audio-music-icon">♫</span>
+
+        <span>MÚSICA AMBIENTAL</span>
+
+    </div>
+
+    <div class="audio-controls-body">
+
+        <button
+            id="music-mute-btn"
+            class="music-mute-btn"
+            type="button"
+            title="Silenciar música (M)"
+            aria-label="Silenciar música"
+            aria-pressed="false"
+        >
+            🔊
+        </button>
+
+        <input
+            id="music-volume"
+            class="music-volume"
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="15"
+            aria-label="Volumen de música"
+        >
+
+        <span
+            id="music-volume-value"
+            class="music-volume-value"
+        >
+            15%
+        </span>
+
+    </div>
+
+    <span id="music-status" class="music-status">
+        M · Silenciar música
+    </span>
+
+</div>
+
 
     <script src="config.js"></script>
     <script src="audio.js"></script>

@@ -6197,3 +6197,318 @@ and (min-width: 701px) {
         margin: 10px 0;
     }
 }
+
+/* =========================================
+   ETAPA 11.5 - CONTROLES DE MÚSICA
+========================================= */
+
+.audio-controls {
+
+    position: fixed;
+
+    right: 20px;
+    bottom: 20px;
+
+    z-index: 950;
+
+    width: 245px;
+    padding: 14px;
+
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        145deg,
+        #392340,
+        #211329
+    );
+
+    border: 1px solid rgba(169, 121, 169, 0.6);
+    border-radius: 14px;
+
+    box-shadow:
+        0 5px 25px rgba(0, 0, 0, 0.4),
+        0 0 15px rgba(169, 121, 169, 0.12);
+
+    color: #F8EFF8;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+.audio-controls:hover {
+
+    border-color: #E8C477;
+
+    box-shadow:
+        0 5px 25px rgba(0, 0, 0, 0.4),
+        0 0 18px rgba(232, 196, 119, 0.15);
+
+}
+
+/* ENCABEZADO */
+
+.audio-controls-header {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+    margin-bottom: 10px;
+
+    color: #DFC3DF;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+}
+
+.audio-music-icon {
+
+    color: #E8C477;
+    font-size: 21px;
+
+}
+
+/* CONTROLES */
+
+.audio-controls-body {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+/* BOTÓN DE SILENCIO */
+
+.music-mute-btn {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+    padding: 0;
+
+    border: 1px solid rgba(169, 121, 169, 0.5);
+    border-radius: 8px;
+
+    background: #392340;
+    color: #E8C477;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+
+}
+
+.music-mute-btn:hover {
+
+    background: #69436F;
+    border-color: #E8C477;
+
+}
+
+.music-mute-btn:focus-visible,
+.music-volume:focus-visible {
+
+    outline: 2px solid #E8C477;
+    outline-offset: 4px;
+
+}
+
+/* BARRA DE VOLUMEN */
+
+.music-volume {
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+    height: 6px;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        to right,
+        #E8C477 0%,
+        #E8C477 var(--volume-progress, 15%),
+        #50354D var(--volume-progress, 15%),
+        #50354D 100%
+    );
+
+    cursor: pointer;
+
+}
+
+.music-volume::-webkit-slider-thumb {
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 15px;
+    height: 15px;
+
+    border: 2px solid #FFE9A8;
+    border-radius: 50%;
+
+    background: #E8C477;
+
+    box-shadow:
+        0 0 8px rgba(232, 196, 119, 0.4);
+
+    cursor: pointer;
+
+}
+
+.music-volume::-moz-range-thumb {
+
+    width: 13px;
+    height: 13px;
+
+    border: 2px solid #FFE9A8;
+    border-radius: 50%;
+
+    background: #E8C477;
+
+    cursor: pointer;
+
+}
+
+/* PORCENTAJE */
+
+.music-volume-value {
+
+    min-width: 36px;
+
+    color: #E8C477;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+/* ESTADO */
+
+.music-status {
+
+    display: block;
+
+    margin-top: 8px;
+
+    color: #C69BC4;
+
+    font-size: 10px;
+    text-align: center;
+
+}
+
+/* MÚSICA SILENCIADA */
+
+.audio-controls.is-muted {
+
+    border-color: rgba(255, 130, 154, 0.5);
+
+}
+
+.audio-controls.is-muted .music-mute-btn {
+
+    background: rgba(255, 130, 154, 0.12);
+    border-color: #FF829A;
+
+}
+
+.audio-controls.is-muted .music-status {
+
+    color: #FF829A;
+
+}
+
+.audio-controls.is-muted .music-volume {
+
+    opacity: 0.5;
+
+}
+
+/* COMPATIBILIDAD CON TECLA H */
+
+body.controls-hidden .audio-controls {
+
+    display: none !important;
+
+}
+
+/* PANTALLAS PEQUEÑAS */
+
+@media (max-width: 700px) {
+
+    .audio-controls {
+
+        right: 10px;
+        bottom: 10px;
+
+        width: 210px;
+        max-width: calc(100vw - 20px);
+
+        padding: 10px;
+
+    }
+
+    .audio-controls-header {
+
+        font-size: 9px;
+        letter-spacing: 1px;
+
+    }
+
+}
+
+/* MONITORES CON POCA ALTURA */
+
+@media (max-height: 800px) and (min-width: 701px) {
+
+    .audio-controls {
+
+        right: 12px;
+        bottom: 12px;
+
+        width: 220px;
+        padding: 10px;
+
+    }
+
+}
+
+/* MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .audio-controls,
+    .music-mute-btn {
+
+        transition: none;
+
+    }
+
+}

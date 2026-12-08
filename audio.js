@@ -402,26 +402,116 @@ function stop() {
 
 }
 
+
+/* =========================================
+   PERSISTENCIA DE CONFIGURACIÓN MUSICAL
+========================================= */
+
+function saveAudioSettings() {
+
+    try {
+
+        const settings = {
+            volume,
+            muted
+        };
+
+        localStorage.setItem(
+            GAME_CONFIG.audioSaveKey,
+            JSON.stringify(settings)
+        );
+
+    } catch (error) {
+
+        console.warn(
+            "No se pudo guardar la configuración de audio:",
+            error
+        );
+
+    }
+
+}
+
+function loadAudioSettings() {
+
+    try {
+
+        const saved = localStorage.getItem(
+            GAME_CONFIG.audioSaveKey
+        );
+
+        if (!saved) {
+
+            return;
+
+        }
+
+        const settings = JSON.parse(saved);
+
+        if (
+            typeof settings.volume === "number" &&
+            Number.isFinite(settings.volume)
+        ) {
+
+            volume = Math.max(
+                0,
+                Math.min(1, settings.volume)
+            );
+
+        }
+
+        if (typeof settings.muted === "boolean") {
+
+            muted = settings.muted;
+
+        }
+
+    } catch (error) {
+
+        console.warn(
+            "No se pudo recuperar la configuración de audio:",
+            error
+        );
+
+    }
+
+}
+
+function notifyAudioSettingsChanged() {
+
+    document.dispatchEvent(
+        new CustomEvent("audio-settings-changed")
+    );
+
+}
+
+
     // =====================================
     // CONTROL DE VOLUMEN
     // =====================================
 
     function setVolume(value) {
 
-        const newVolume = Number(value);
+    const newVolume = Number(value);
 
-        if (!Number.isFinite(newVolume)) {
-            return volume;
-        }
-
-        volume = Math.max(
-            0,
-            Math.min(1, newVolume)
-        );
-
-        applyVolume();
+    if (!Number.isFinite(newVolume)) {
 
         return volume;
+
+    }
+
+    volume = Math.max(
+        0,
+        Math.min(1, newVolume)
+    );
+
+    applyVolume();
+
+    saveAudioSettings();
+
+    notifyAudioSettingsChanged();
+
+    return volume;
 
     }
 
@@ -435,13 +525,17 @@ function stop() {
     // SILENCIAR MÚSICA
     // =====================================
 
-    function setMuted(value) {
+   function setMuted(value) {
 
-        muted = Boolean(value);
+    muted = Boolean(value);
 
-        applyVolume();
+    applyVolume();
 
-        return muted;
+    saveAudioSettings();
+
+    notifyAudioSettingsChanged();
+
+    return muted;
 
     }
 
@@ -532,9 +626,11 @@ function stop() {
     );
 
     document.addEventListener(
-        "keydown",
-        handleInteraction
+    "keydown",
+    handleInteraction
     );
+
+    loadAudioSettings();
 
     applyVolume();
 
@@ -560,6 +656,186 @@ function stop() {
         getCurrentTrack,
         isPlaying,
         getState
+
+    });
+
+})();
+
+/* =========================================
+   INTERFAZ DE CONTROL MUSICAL
+========================================= */
+
+const AudioControls = (() => {
+
+    // ELEMENTOS DEL DOM
+
+    const controls = document.getElementById(
+        "audio-controls"
+    );
+
+    const muteBtn = document.getElementById(
+        "music-mute-btn"
+    );
+
+    const volumeInput = document.getElementById(
+        "music-volume"
+    );
+
+    const volumeValue = document.getElementById(
+        "music-volume-value"
+    );
+
+    const status = document.getElementById(
+        "music-status"
+    );
+
+    // ACTUALIZAR INTERFAZ
+
+    function updateDisplay() {
+
+        const volume = Math.round(
+            AudioManager.getVolume() * 100
+        );
+
+        const muted = AudioManager.isMuted();
+
+        const silent = muted || volume === 0;
+
+        volumeInput.value = volume;
+
+        volumeInput.style.setProperty(
+            "--volume-progress",
+            `${volume}%`
+        );
+
+        volumeValue.textContent = muted
+            ? "0%"
+            : `${volume}%`;
+
+        muteBtn.textContent = silent
+            ? "🔇"
+            : volume <= 30
+                ? "🔈"
+                : volume <= 65
+                    ? "🔉"
+                    : "🔊";
+
+        muteBtn.title = muted
+            ? "Activar música (M)"
+            : "Silenciar música (M)";
+
+        muteBtn.setAttribute(
+            "aria-label",
+            muted
+                ? "Activar música"
+                : "Silenciar música"
+        );
+
+        muteBtn.setAttribute(
+            "aria-pressed",
+            String(muted)
+        );
+
+        controls.classList.toggle(
+            "is-muted",
+            silent
+        );
+
+        status.textContent = muted
+            ? "MÚSICA SILENCIADA"
+            : volume === 0
+                ? "VOLUMEN AL 0%"
+                : "M · Silenciar música";
+
+    }
+
+    // CAMBIAR VOLUMEN
+
+    volumeInput.addEventListener("input", () => {
+
+        const newVolume =
+            Number(volumeInput.value) / 100;
+
+        AudioManager.setVolume(newVolume);
+
+        if (
+            newVolume > 0 &&
+            AudioManager.isMuted()
+        ) {
+
+            AudioManager.setMuted(false);
+
+        }
+
+    });
+
+    // BOTÓN DE SILENCIO
+
+    muteBtn.addEventListener("click", () => {
+
+        AudioManager.toggleMute();
+
+    });
+
+    // SINCRONIZAR INTERFAZ
+
+    document.addEventListener(
+        "audio-settings-changed",
+        updateDisplay
+    );
+
+    // ATAJO DE TECLADO M
+
+    document.addEventListener("keydown", event => {
+
+        if (
+            event.repeat ||
+            event.ctrlKey ||
+            event.altKey ||
+            event.metaKey ||
+            event.isComposing ||
+            event.defaultPrevented
+        ) {
+
+            return;
+
+        }
+
+        const target = event.target;
+
+        if (
+            target instanceof HTMLElement &&
+            (
+                target.matches(
+                    "input, textarea, select"
+                ) ||
+                target.isContentEditable
+            )
+        ) {
+
+            return;
+
+        }
+
+        if (event.key.toLowerCase() !== "m") {
+
+            return;
+
+        }
+
+        event.preventDefault();
+
+        AudioManager.toggleMute();
+
+    });
+
+    // INICIALIZAR INTERFAZ
+
+    updateDisplay();
+
+    return Object.freeze({
+
+        updateDisplay
 
     });
 
