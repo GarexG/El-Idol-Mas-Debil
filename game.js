@@ -399,6 +399,124 @@ const statsTableBody =
 
 
 
+/* =========================================
+   SINCRONIZACIÓN DE MÚSICA AMBIENTAL
+========================================= */
+
+function syncGameMusic() {
+
+    const screen = getActiveScreen();
+
+    let targetTrack = null;
+    let shouldPause = false;
+
+    switch (screen) {
+
+        case "start-screen":
+        case "setup-screen":
+
+            targetTrack = "menu";
+
+            break;
+
+        case "game-screen":
+
+            if (
+                countdownActive ||
+                !roundStarted ||
+                roundFinished
+            ) {
+
+                targetTrack = null;
+
+            } else {
+
+                targetTrack = timeRemaining <= 10
+                    ? "tension"
+                    : "round";
+
+                shouldPause = !gameRunning;
+
+            }
+
+            break;
+
+        case "voting-screen":
+        case "elimination-screen":
+        case "stats-screen":
+
+            targetTrack = "voting";
+
+            break;
+
+        case "final-screen":
+
+            targetTrack = finalMode === "sudden-death"
+                ? "suddenDeath"
+                : "final";
+
+            break;
+
+        case "winner-screen":
+
+            targetTrack = "winner";
+
+            break;
+
+    }
+
+    // Pantallas sin música
+
+    if (!targetTrack) {
+
+        if (AudioManager.getCurrentTrack() !== null) {
+
+            AudioManager.stop();
+
+        }
+
+        return;
+
+    }
+
+    // Ronda pausada
+
+    if (shouldPause) {
+
+        if (AudioManager.getCurrentTrack() !== targetTrack) {
+
+            AudioManager.stop();
+
+        } else if (AudioManager.getState().playbackRequested) {
+
+            AudioManager.pause();
+
+        }
+
+        return;
+
+    }
+
+    // Cambio de pista musical
+
+    if (AudioManager.getCurrentTrack() !== targetTrack) {
+
+        AudioManager.play(targetTrack);
+
+        return;
+
+    }
+
+    // Reanudar la pista actual
+
+    if (!AudioManager.getState().playbackRequested) {
+
+        AudioManager.resume();
+
+    }
+
+}
+
 
 // =========================
 // CAMBIO DE PANTALLAS
@@ -5552,3 +5670,7 @@ renderSetup();
 updateSavedGameInfo();
 
 startAutoSave();
+
+syncGameMusic();
+
+setInterval(syncGameMusic, 100);
