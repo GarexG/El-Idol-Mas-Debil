@@ -73,16 +73,6 @@ h1, h2, p {
     text-align: center;
 }
 
-.game-logo {
-    font-size: clamp(40px, 7vw, 85px);
-    margin-bottom: 20px;
-}
-
-.subtitle {
-    font-size: 22px;
-    margin-bottom: 40px;
-}
-
 /* =========================
    BOTONES
 ========================= */
